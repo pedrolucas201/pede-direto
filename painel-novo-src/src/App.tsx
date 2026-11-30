@@ -35,6 +35,7 @@ function Topo({ logado }: { logado: boolean }) {
 
 export function App() {
   const acesso = useAcesso();
+  const [falha, setFalha] = useState('');
   if (acesso.estado !== 'dentro') return (
     <>
       <Topo logado={acesso.estado === 'negado'} />
@@ -43,7 +44,8 @@ export function App() {
           <p data-testid="login-msg">{acesso.estado === 'negado'
             ? acesso.erro ? `Não deu pra conferir o acesso de ${acesso.email}. Erro: ${acesso.erro}` : `${acesso.email} não tem acesso a este painel.`
             : 'Entre com a conta Google da loja.'}</p>
-          <Button size="lg" onClick={() => entrar().catch(() => {})}><LogIn />Entrar com Google</Button>
+          <Button size="lg" onClick={() => { setFalha(''); entrar().catch(e => setFalha(`Não deu pra entrar (${e.code ?? e})`)); }}><LogIn />Entrar com Google</Button>
+          {falha && <p data-testid="login-falha" className="text-destructive">{falha}</p>}
         </>}
       </main>
     </>
