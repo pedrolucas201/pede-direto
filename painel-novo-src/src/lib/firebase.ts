@@ -9,7 +9,7 @@ const RECAPTCHA = '6LcelNgtAAAAAId66pZ62ryihSVlKg6vpOP8N-Q2';
 export const LOJA_ID = 'lacarne';
 export const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 
-export const app = initializeApp(LOCAL ? { projectId: 'demo-lacarne', apiKey: 'demo' } : { ...CONFIG, authDomain: location.host });
+export const app = initializeApp(LOCAL ? { projectId: 'demo-lacarne', apiKey: 'demo', authDomain: location.host } : { ...CONFIG, authDomain: location.host });
 export const appCheck = !LOCAL && RECAPTCHA ? initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(RECAPTCHA), isTokenAutoRefreshEnabled: true }) : null;
 export const db = getFirestore(app);
 export const auth = getAuth(app);

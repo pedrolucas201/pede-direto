@@ -1,6 +1,6 @@
 // 'dono' (tudo) ou 'funcionario' (Pedidos, Estoque e Loja); quem garante é a regra do banco, aqui só esconde
 import { useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signInWithCredential, GoogleAuthProvider, type User } from 'firebase/auth';
+import { onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithCredential, GoogleAuthProvider, type User } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db, LOJA_ID, LOCAL } from './firebase';
 
@@ -13,7 +13,11 @@ export type Acesso =
 
 const google = new GoogleAuthProvider();
 google.setCustomParameters({ prompt: 'select_account' });
-export const entrar = () => signInWithPopup(auth, google);
+// celular (iPhone): o popup fica pendurado e o 2º toque dá cancelled-popup-request; lá a aba vai pro Google e volta
+const celular = matchMedia('(pointer: coarse)').matches;
+export const entrar = () => celular ? signInWithRedirect(auth, google) : signInWithPopup(auth, google);
+// erro de um login por redirecionamento só aparece quando a página volta do Google
+export const erroDaVolta = () => getRedirectResult(auth).then(() => {});
 // só no emulador: login sem popup (teste e2e)
 if (LOCAL) Object.assign(window, { __entrar: (email: string) =>
   signInWithCredential(auth, GoogleAuthProvider.credential(JSON.stringify({ sub: email, email, email_verified: true }))) });
