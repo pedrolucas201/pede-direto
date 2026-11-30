@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { signOut } from 'firebase/auth';
 import { ReceiptText, Package, ChartColumn, Star, Store, LogIn, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,7 @@ import { Estoque } from '@/components/Estoque';
 import { Numeros } from '@/components/Numeros';
 import { Avaliacoes, useNovasAv } from '@/components/Avaliacoes';
 import { auth } from '@/lib/firebase';
-import { useAcesso, entrar, type Papel } from '@/lib/acesso';
+import { useAcesso, entrar, erroDaVolta, type Papel } from '@/lib/acesso';
 import { useLoja, useEstoque } from '@/lib/dados';
 import { cn } from '@/lib/utils';
 
@@ -36,6 +36,8 @@ function Topo({ logado }: { logado: boolean }) {
 export function App() {
   const acesso = useAcesso();
   const [falha, setFalha] = useState('');
+  const mostrar = (e: { code?: string }) => setFalha(`Não deu pra entrar (${e.code ?? e})`);
+  useEffect(() => { erroDaVolta().catch(mostrar); }, []);
   if (acesso.estado !== 'dentro') return (
     <>
       <Topo logado={acesso.estado === 'negado'} />
@@ -44,7 +46,7 @@ export function App() {
           <p data-testid="login-msg">{acesso.estado === 'negado'
             ? acesso.erro ? `Não deu pra conferir o acesso de ${acesso.email}. Erro: ${acesso.erro}` : `${acesso.email} não tem acesso a este painel.`
             : 'Entre com a conta Google da loja.'}</p>
-          <Button size="lg" onClick={() => { setFalha(''); entrar().catch(e => setFalha(`Não deu pra entrar (${e.code ?? e})`)); }}><LogIn />Entrar com Google</Button>
+          <Button size="lg" onClick={() => { setFalha(''); entrar().catch(mostrar); }}><LogIn />Entrar com Google</Button>
           {falha && <p data-testid="login-falha" className="text-destructive">{falha}</p>}
         </>}
       </main>
