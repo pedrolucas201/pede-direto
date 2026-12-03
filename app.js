@@ -125,7 +125,7 @@ function renderLoja() {
       <div class="emoji ${i.foto ? 'com-foto' : i.boi ? 'com-boi' : 'sem-foto'}">${i.foto || i.boi
         ? `<img src="${esc(i.foto || i.boi)}" alt="" loading="lazy">` : ''}<span>${i.boi
           ? `<img class="mini-boi" src="${esc(i.boi)}" alt="">` : esc(i.emoji)}</span></div>
-      <h3>${esc(i.nome)}${i.lancamento ? '<span class="selo-destaque">✨ Lançamento</span>' : ''}${loja.maisPedido === i.id ? '<span class="selo-destaque">🔥 Mais pedido</span>' : ''}${selo(i.id)}</h3>
+      <h3>${esc(i.nome)}${i.lancamento ? '<span class="selo-destaque">✨ Lançamento</span>' : ''}${i.combo ? '<span class="selo-destaque">🍟 Combo</span>' : ''}${loja.maisPedido === i.id ? '<span class="selo-destaque">🔥 Mais pedido</span>' : ''}${selo(i.id)}</h3>
       <p>${esc(i.desc)}</p>
       <div class="rodape">
         <strong>${brl(i.preco)}</strong>
@@ -184,7 +184,7 @@ function atualizarBebidas() {
       : `<md-icon-button class="mais" data-beb="${esc(id)}" data-d="1" aria-label="Adicionar ${nome}"><md-icon>add</md-icon></md-icon-button>`;
   });
   const bebidas = loja.cardapio.filter(i => i.tipo === 'bebida' && !esgotado(i.id));
-  const semBebida = carrinho.length && !carrinho.some(i => itemDe(i.id)?.tipo === 'bebida');
+  const semBebida = carrinho.length && !carrinho.some(i => itemDe(i.id)?.tipo === 'bebida' || itemDe(i.id)?.combo); // combo já vem com refri
   $('#sugestao').hidden = !(semBebida && bebidas.length);
   if (!$('#sugestao').hidden) $('#sugestao').innerHTML = `<p>Que tal uma bebida? 🥤</p>
     <div class="trilho">${bebidas.map(i => `<button type="button" data-beb="${esc(i.id)}" data-d="1">
@@ -560,7 +560,7 @@ $('#usarLoc').onclick = () => {
 $('#painelBtn').hidden = !store.get('admin', false);
 
 // ---------- capa: os bois dos burgers se revezam dentro do selo; tocar leva pro burger ----------
-const bois = LOJA.cardapio.filter(i => i.boi); // do arquivo: não espera o banco
+const bois = LOJA.cardapio.filter(i => i.boi && !i.combo); // do arquivo: não espera o banco; combo repetiria o boi do burger
 if (bois.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   $('#bois').innerHTML = bois.map(i =>
     `<button type="button" data-ir="${esc(i.id)}" aria-label="Ver o ${esc(i.nome)}"><img src="${esc(i.boi)}" alt=""></button>`).join('');
