@@ -2,8 +2,8 @@
 // 'pao', uma camada de burger (carne, cheddar, bacon...) ou o id de um item vendido inteiro (bebida, sobremesa).
 // O produto do estoque aponta pra uma chave em `liga`; produto sem liga só muda por entrada e contagem.
 
-// burger: 1 pão (cima + baixo) + receita − o que o cliente tirou + adicionais. Item com `estoque` no cardápio usa
-// esse mapa (pacote de pães = 6 pães); o resto gasta 1 dele mesmo. Item que saiu do cardápio não gasta nada.
+// burger: 1 pão (cima + baixo) + receita − o que o cliente tirou + adicionais. Item com `estoque` no cardápio soma
+// esse mapa (pacote de pães = 6 pães; combo = burger + batata + refri); o resto gasta 1 dele mesmo. Item que saiu do cardápio não gasta nada.
 export function consumo(itens, cardapio) {
   const c = {};
   const soma = (k, n) => { c[k] = (c[k] || 0) + n; };
@@ -13,8 +13,10 @@ export function consumo(itens, cardapio) {
     if (m.camadas) {
       const tirar = (i.sem || []).map(r => m.tiraCamada?.[r]).filter(Boolean);
       for (const k of ['pao', ...m.camadas.filter(x => !tirar.includes(x)), ...(i.extras || [])]) soma(k, i.qtd);
-    } else if (m.estoque) for (const [k, n] of Object.entries(m.estoque)) soma(k, n * i.qtd);
-    else soma(m.id, i.qtd);
+    }
+    // combo: o burger acima + o que vem junto (batata, refri)
+    if (m.estoque) for (const [k, n] of Object.entries(m.estoque)) soma(k, n * i.qtd);
+    else if (!m.camadas) soma(m.id, i.qtd);
   }
   return c;
 }

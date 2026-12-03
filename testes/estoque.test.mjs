@@ -27,6 +27,11 @@ test('bebida e sobremesa gastam 1 delas mesmas; pacote de pães = 6; carne crua 
   ]), { coca: 3, pudim: 1, pao: 12, carne: 4 });
 });
 
+test('combo: o burger (com o que tirou e os adicionais) + batata P + Guaraná lata', () => {
+  assert.deepEqual(c([{ id: 'combo-manso', qtd: 2, sem: ['Maionese da casa'], extras: ['bacon'] }]),
+    { pao: 2, carne: 2, cheddar: 2, bacon: 2, 'batata-200': 2, guarana: 2 });
+});
+
 test('item que saiu do cardápio não gasta nada; pedido somado entre itens', () => {
   assert.deepEqual(c([{ id: 'sumiu', qtd: 1 }, { id: 'manso', qtd: 1, sem: [] }, { id: 'esquentadinho', qtd: 1, sem: [] }]),
     { pao: 2, maionese: 2, carne: 2, cheddar: 2, 'geleia-pimenta': 1 });
