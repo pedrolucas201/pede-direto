@@ -22,13 +22,15 @@ const ABAS: Aba[] = [
   { id: 'loja', nome: 'Loja', icone: Store },
 ];
 
-function Topo({ logado }: { logado: boolean }) {
+function Topo({ logado, site }: { logado: boolean; site?: boolean }) {
   return (
     <header className="flex h-14 items-center gap-3 bg-card px-4">
       <img src="/logo.png" alt="" className="size-8" />
       <h1 className="font-marca text-2xl tracking-wide">PAINEL</h1>
       <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">novo</span>
-      {logado && <Button variant="link" className="ml-auto" onClick={() => signOut(auth)}>Sair</Button>}
+      {/* outra aba: o painel não pode sair da tela, é ele que apita pedido novo */}
+      {site && <Button variant="link" className="ml-auto" asChild><a data-testid="ver-site" href="/" target="_blank">Ver site</a></Button>}
+      {logado && <Button variant="link" className={site ? '' : 'ml-auto'} onClick={() => signOut(auth)}>Sair</Button>}
     </header>
   );
 }
@@ -67,7 +69,7 @@ function Painel({ papel }: { papel: Papel }) {
   const atual = abas.find(a => a.id === aba) ?? abas[0];
   return (
     <div className="min-h-dvh pb-20 lg:pb-0">
-      <Topo logado />
+      <Topo logado site />
       {offline && <div className="bg-accent px-4 py-2 text-center text-sm text-primary">Sem conexão · as mudanças sincronizam quando a internet voltar</div>}
       {/* celular: abas embaixo; computador: em cima */}
       <nav data-testid="abas" className="fixed inset-x-0 bottom-0 z-10 flex border-t bg-card lg:static lg:justify-center lg:gap-2 lg:border-t-0 lg:border-b lg:py-2">

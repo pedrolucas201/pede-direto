@@ -423,6 +423,10 @@ try {
     p.on('console', m => { if (m.type() === 'error') erros.push(`painel-novo: ${m.text()}`); });
     await p.waitForSelector('[data-testid=abas]', { timeout: 8000 });
     const abas = await p.$$eval('[data-aba]', bs => bs.map(x => x.dataset.aba));
+    // "Ver site" aparece no topo e abre o site em outra aba (o painel continua ouvindo pedido)
+    const site = await p.$eval('[data-testid=ver-site]', a => ({ href: a.getAttribute('href'), alvo: a.target, w: a.getBoundingClientRect().width, cor: getComputedStyle(a).color }));
+    assert.deepEqual([site.href, site.alvo], ['/', '_blank']);
+    assert.ok(site.w > 0 && !site.cor.endsWith(', 0)'), `Ver site invisível: ${JSON.stringify(site)}`);
     await p.close();
     return abas;
   };
