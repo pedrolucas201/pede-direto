@@ -63,7 +63,7 @@ export const LOJA = {
   // ordem = mais vendido ao menos vendido (pedidos válidos de 01/10 a 12/11, Pedro); lançamento fica no topo
   cardapio: [
     // 1º combo (Nicolas, 03/12): Manso + batata P + Guaraná lata, R$ 35; foto do Nicolas. estoque = o que vem além do burger
-    { id: 'combo-manso', nome: 'Combo Manso', preco: 35, combo: true, emoji: '🍟', foto: 'img/combo-manso.webp', fotoAlta: 'img/combo-manso-alta.webp', boi: 'img/boi-manso.webp', escolhas: [PONTO],
+    { id: 'combo-manso', nome: 'La Burgue', preco: 35, combo: true, emoji: '🍟', foto: 'img/combo-manso.webp', fotoAlta: 'img/combo-manso-alta.webp', boi: 'img/boi-manso.webp', escolhas: [PONTO],
       desc: 'Manso (blend de fraldinha 150g, cheddar e maionese da casa) + batata frita P (200g) + Guaraná Antarctica lata.',
       tira: ['Queijo cheddar', 'Maionese da casa'], estoque: { 'batata-200': 1, guarana: 1 },
       camadas: ['maionese', 'carne', 'cheddar'], tiraCamada: { 'Queijo cheddar': 'cheddar', 'Maionese da casa': 'maionese' } },
